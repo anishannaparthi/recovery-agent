@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recovery Agent — Autonomous Cart Recovery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">◆</span>
+    <span class="brand-name">Recovery<span class="accent">Agent</span></span>
+  </div>
+  <div class="topbar-actions">
+    <button id="btn-seed" class="btn btn-ghost">Seed carts</button>
+    <button id="btn-run" class="btn btn-primary">Run agent</button>
+    <button id="btn-simulate" class="btn btn-ghost">Simulate outcomes</button>
+  </div>
+</header>
+
+<main class="layout">
+
+  <section class="metrics">
+    <div class="metric-card metric-hero">
+      <span class="metric-label">Revenue recovered</span>
+      <span class="metric-value" id="m-revenue">₹0</span>
+      <span class="metric-sub">autonomously, with zero manual discounting decisions</span>
+    </div>
+    <div class="metric-card">
+      <span class="metric-label">Carts actioned</span>
+      <span class="metric-value" id="m-actioned">0</span>
+    </div>
+    <div class="metric-card">
+      <span class="metric-label">Recovery rate</span>
+      <span class="metric-value" id="m-conversion">0%</span>
+    </div>
+    <div class="metric-card">
+      <span class="metric-label">Value at risk</span>
+      <span class="metric-value" id="m-atrisk">₹0</span>
+    </div>
+  </section>
+
+  <section class="main-grid">
+
+    <div class="panel feed-panel">
+      <div class="panel-header">
+        <h2>Live decision feed</h2>
+        <span class="panel-tag">agent reasoning, unedited</span>
+      </div>
+      <div id="feed" class="feed"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <h2>What the agent has learned</h2>
+        <span class="panel-tag">bandit memory · segment × action</span>
+      </div>
+      <table class="learn-table">
+        <thead>
+          <tr><th>Segment</th><th>Action</th><th>Attempts</th><th>Conv. rate</th><th>Avg net ₹</th></tr>
+        </thead>
+        <tbody id="learn-body"></tbody>
+      </table>
+    </div>
+
+  </section>
+
+</main>
+
+<footer class="footer">
+  Built as an autonomous agentic-commerce demo · guardrails enforce max discount caps per action · payment links via Razorpay
+</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
